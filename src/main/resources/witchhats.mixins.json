@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "dev.luna.witchhats.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": ["AvatarRendererMixin", "HumanoidArmorLayerMixin", "CustomHeadLayerMixin"],
+  "injectors": { "defaultRequire": 1 }
+}
