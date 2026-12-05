@@ -7,8 +7,8 @@ import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.server.level.ServerPlayer;
 
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
-import net.fabricmc.fabric.api.networking.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 
@@ -23,8 +23,8 @@ public final class WitchHats implements ModInitializer {
 
     @Override
     public void onInitialize() {
-        PayloadTypeRegistry.playC2S().register(HatUpdatePayload.TYPE, HatUpdatePayload.CODEC);
-        PayloadTypeRegistry.playS2C().register(HatBroadcastPayload.TYPE, HatBroadcastPayload.CODEC);
+        PayloadTypeRegistry.serverboundPlay().register(HatUpdatePayload.TYPE, HatUpdatePayload.CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(HatBroadcastPayload.TYPE, HatBroadcastPayload.CODEC);
 
         ServerPlayNetworking.registerGlobalReceiver(HatUpdatePayload.TYPE, (payload, context) -> {
             ServerPlayer sender = context.player();
