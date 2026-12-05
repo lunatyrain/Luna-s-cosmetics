@@ -347,7 +347,7 @@ h.cube((-1.4, 2.5, 5.2), (.3, 1.0, .3), "leather", bone=b, group="bell")
 h.cube((-1.4, 1.35, 5.45), (1.8, 1.6, 1.2), "silver", bone=b, group="bell")
 h.cube((-1.4, .9, 6.08), (1.2, .25, .1), "wick", bone=b, group="bell")
 b = h.bone("talisman", "root", (-4.6, 2.8, 5.0), (0, -12, -6), sway=3, phase=2.2)
-h.cube((-4.6, .75, 5.65), (2.2, 4.4, 0), "talisman", bone=b, group="talisman", only=["north", "south"])
+h.cube((-4.6, .75, 5.65), (2.2, 4.4, .2), "talisman", bone=b, group="talisman", faces=dict(east="cream", west="cream", up="cream", down="cream"))
 h.cube((-4.6, 3.0, 5.5), (.7, .7, .6), "rose", bone=b, group="talisman")
 hats.append(h)
 

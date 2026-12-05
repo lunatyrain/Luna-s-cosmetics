@@ -1,7 +1,13 @@
-# Witch Hats (client-side, Fabric, Minecraft 26.2)
+# Witch Hats (Fabric, Minecraft 26.2)
 
 Hats: Midnight Hollow, Mosswood, Ravenwick, Vampire Luna, Nightcat.
-Only you see them. Your helmet stays equipped; only its model is hidden.
+Your helmet stays equipped; only its model is hidden.
+
+## Seeing each other
+Everyone who has this mod (same version) sees everyone else's hat, with their colours and settings.
+The world you play in has to be hosted by someone who has the mod: a single-player world opened
+to LAN, or shared with a tool like e4mc, counts. Players without the mod see nothing and are
+not affected. On a normal server without the mod you still see your own hat, as before.
 
 ## Build (GitHub Actions, nothing to install)
 1. Create a new GitHub repository.

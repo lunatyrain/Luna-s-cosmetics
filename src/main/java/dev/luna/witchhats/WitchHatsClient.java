@@ -14,8 +14,8 @@ import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityRenderLayerRegist
 import net.fabricmc.fabric.api.client.rendering.v1.RenderStateDataKey;
 
 public final class WitchHatsClient implements ClientModInitializer {
-    /** Set only on the render state of your own player while a hat is enabled. */
-    public static final RenderStateDataKey<HatModel> HAT = RenderStateDataKey.create(() -> "witchhats:hat");
+    /** Set on the render state of any player (you or someone else with the mod) who is wearing a hat. */
+    public static final RenderStateDataKey<HatData> HAT = RenderStateDataKey.create(() -> "witchhats:hat");
 
     static KeyMapping wardrobeKey;
     static KeyMapping toggleKey;
@@ -25,6 +25,7 @@ public final class WitchHatsClient implements ClientModInitializer {
     public void onInitializeClient() {
         HatModel.loadAll();
         HatConfig.load();
+        HatSync.init();
 
         LivingEntityRenderLayerRegistrationCallback.EVENT.register((type, renderer, helper, context) -> {
             if (renderer instanceof AvatarRenderer avatar) {
@@ -40,6 +41,7 @@ public final class WitchHatsClient implements ClientModInitializer {
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             if (client.player == null) return;
+            HatSync.tick();
             while (wardrobeKey.consumeClick()) {
                 if (client.gui.screen() == null) client.gui.setScreen(new WardrobeScreen());
             }

@@ -27,10 +27,11 @@ public final class HatLayer extends RenderLayer<AvatarRenderState, PlayerModel> 
 
     @Override
     public void submit(PoseStack poseStack, SubmitNodeCollector collector, int light, AvatarRenderState state, float yRot, float xRot) {
-        HatModel hat = state.getData(WitchHatsClient.HAT);
-        if (hat == null || state.isInvisible) return;
+        HatData data = state.getData(WitchHatsClient.HAT);
+        if (data == null || state.isInvisible) return;
 
-        HatConfig.Look look = HatConfig.get().look(hat.id);
+        HatModel hat = data.hat();
+        HatConfig.Look look = data.look();
         int overlay = LivingEntityRenderer.getOverlayCoords(state, 0.0F);
         Map<String, Matrix4f> bones = pose(hat, look, state.ageInTicks, state.walkAnimationSpeed);
 

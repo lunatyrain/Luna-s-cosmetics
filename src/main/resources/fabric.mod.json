@@ -3,12 +3,15 @@
   "id": "witchhats",
   "version": "${version}",
   "name": "Witch Hats",
-  "description": "Five customizable, client-side witch hats. Press H in game to open the wardrobe.",
+  "description": "Five customizable witch hats. Press H in game to open the wardrobe. Other players who have the mod can see your hat.",
   "authors": ["Luna"],
   "license": "All-Rights-Reserved",
   "icon": "assets/witchhats/icon.png",
   "environment": "client",
-  "entrypoints": { "client": ["dev.luna.witchhats.WitchHatsClient"] },
+  "entrypoints": {
+    "main": ["dev.luna.witchhats.WitchHats"],
+    "client": ["dev.luna.witchhats.WitchHatsClient"]
+  },
   "mixins": ["witchhats.mixins.json"],
   "depends": {
     "fabricloader": ">=0.19.3",

@@ -10,7 +10,7 @@ import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.layers.CustomHeadLayer;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 
-import dev.luna.witchhats.HatConfig;
+import dev.luna.witchhats.HatData;
 import dev.luna.witchhats.WitchHatsClient;
 
 /** Also hides non-armour headgear: player heads, mob skulls, carved pumpkins, blocks. */
@@ -20,7 +20,8 @@ public abstract class CustomHeadLayerMixin {
             at = @At("HEAD"), cancellable = true)
     private void witchhats$hideHeadItem(PoseStack poseStack, SubmitNodeCollector collector, int light,
                                         LivingEntityRenderState state, float yRot, float xRot, CallbackInfo ci) {
-        if (HatConfig.get().hideHelmet && state.getData(WitchHatsClient.HAT) != null) {
+        HatData data = state.getData(WitchHatsClient.HAT);
+        if (data != null && data.hideHelmet()) {
             ci.cancel();
         }
     }

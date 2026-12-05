@@ -11,16 +11,24 @@ import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import net.minecraft.world.entity.Avatar;
 
 import dev.luna.witchhats.HatConfig;
+import dev.luna.witchhats.HatData;
 import dev.luna.witchhats.HatModel;
+import dev.luna.witchhats.HatSync;
 import dev.luna.witchhats.WitchHatsClient;
 
-/** Tags your own player's render state with the hat to draw. Nobody else is touched. */
+/** Tags a player's render state with the hat to draw: your own, or one sent by another player with the mod. */
 @Mixin(AvatarRenderer.class)
 public abstract class AvatarRendererMixin {
     @Inject(method = "extractRenderState(Lnet/minecraft/world/entity/Avatar;Lnet/minecraft/client/renderer/entity/state/AvatarRenderState;F)V", at = @At("RETURN"))
     private void witchhats$tag(Avatar entity, AvatarRenderState state, float partialTicks, CallbackInfo ci) {
-        HatConfig config = HatConfig.get();
-        boolean mine = config.enabled && (Object) entity == Minecraft.getInstance().player;
-        state.setData(WitchHatsClient.HAT, mine ? HatModel.byId(config.selected) : null);
+        HatData data;
+        if ((Object) entity == Minecraft.getInstance().player) {
+            HatConfig config = HatConfig.get();
+            HatModel hat = HatModel.byId(config.selected);
+            data = config.enabled ? new HatData(hat, config.look(hat.id), config.hideHelmet) : null;
+        } else {
+            data = HatSync.of(entity.getUUID());
+        }
+        state.setData(WitchHatsClient.HAT, data);
     }
 }
